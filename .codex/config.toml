@@ -1,0 +1,63 @@
+# ==========================================================
+# Google Stitch MCP
+# ==========================================================
+
+[mcp_servers.stitch]
+url = "https://stitch.googleapis.com/mcp"
+startup_timeout_sec = 30
+tool_timeout_sec = 180
+
+[mcp_servers.stitch.env_http_headers]
+X-Goog-Api-Key = "STITCH_API_KEY"
+
+
+[mcp_servers.youtrack]
+url = "https://nikhilshareware.youtrack.cloud/mcp"
+bearer_token_env_var = "YOUTRACK_MCP_TOKEN"
+
+
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_MCP_TOKEN"
+
+[mcp_servers.github.http_headers]
+X-MCP-Toolsets = "actions,governance,projects,pull_requests,repos"
+
+
+# ==========================================================
+# Microsoft Playwright MCP
+#
+# Runs on the Docker daemon selected by the Codex launch environment.
+# Check the active endpoint with docker context ls and the server with docker info.
+# ==========================================================
+
+[mcp_servers.playwright]
+command = "docker"
+args = [
+    "run",
+    "-i",
+    "--rm",
+    "--init",
+    "mcr.microsoft.com/playwright/mcp@sha256:2dfc17e08e8db54678ec965ce9ffb4100be0aa68135774d761bac9035ceb6668"
+]
+startup_timeout_sec = 180
+tool_timeout_sec = 180
+
+
+# ==========================================================
+# Chrome DevTools MCP
+#
+# npx launches Chrome in the environment running this MCP server.
+# --isolated creates a temporary browser profile. VM isolation depends on the launcher.
+# ==========================================================
+
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = [
+    "-y",
+    "chrome-devtools-mcp@1.14.0",
+    "--headless",
+    "--isolated"
+]
+startup_timeout_sec = 60
+tool_timeout_sec = 180

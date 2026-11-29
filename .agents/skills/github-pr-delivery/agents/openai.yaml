@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub PR Delivery"
+  short_description: "Review PRs and verify merge readiness"
+  default_prompt: "Use $github-pr-delivery to review this PR against the approved requirements and code standards."

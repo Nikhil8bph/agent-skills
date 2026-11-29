@@ -1,0 +1,4 @@
+interface:
+  display_name: "Solution Architect for API Contracts"
+  short_description: "Design API and event contracts from approved plans"
+  default_prompt: "Use $solution-architect-api-contracts to draft API, event, and integration contracts from the approved architecture."

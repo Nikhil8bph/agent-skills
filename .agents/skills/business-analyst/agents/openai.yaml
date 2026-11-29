@@ -1,0 +1,4 @@
+interface:
+  display_name: "Business Analyst"
+  short_description: "Define product scope and business requirements"
+  default_prompt: "Use $business-analyst to clarify the product scope and draft requirements with testable acceptance criteria."

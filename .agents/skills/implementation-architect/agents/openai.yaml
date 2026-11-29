@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation Architect"
+  short_description: "Break approved specs into delivery tasks"
+  default_prompt: "Use $implementation-architect to turn the approved specifications into a delivery plan with tasks, dependencies, and acceptance criteria."

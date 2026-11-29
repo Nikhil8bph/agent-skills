@@ -1,0 +1,4 @@
+interface:
+  display_name: "Solution Architect for Application Planning"
+  short_description: "Design application architecture from approved requirements"
+  default_prompt: "Use $solution-architect-app-planning to draft the application architecture and data model from the approved business requirements."
